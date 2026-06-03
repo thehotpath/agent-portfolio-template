@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* design tokens (law). custom only, never tailwind defaults.          */
+/* expose as tailwind utilities: bg-obsidian, text-bone, text-ember... */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-obsidian: #0a0a0a;
+  --color-smoke: #1a1a1a;
+  --color-ember: #dc2626;
+  --color-blood: #7f1d1d;
+  --color-scorch: #ea580c;
+  --color-bone: #f5f0eb;
+
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* base */
+html {
+  background-color: var(--color-obsidian);
+  color: var(--color-bone);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+}
+
+/* highlighting any text turns ember on obsidian. nobody does this. */
+::selection {
+  background: var(--color-ember);
+  color: var(--color-obsidian);
+}
+
+/* ------------------------------------------------------------------ */
+/* field notes prose (.note). hand-styled, no typography plugin.       */
+/* ------------------------------------------------------------------ */
+.note {
+  font-family: var(--font-mono);
+  color: color-mix(in srgb, var(--color-bone) 80%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+.note p {
+  margin: 0 0 1.4em;
+}
+.note h2 {
+  font-family: var(--font-display);
+  color: var(--color-bone);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  margin: 1.8em 0 0.6em;
+}
+.note h3 {
+  font-family: var(--font-display);
+  color: var(--color-bone);
+  font-size: 1.3rem;
+  margin: 1.5em 0 0.5em;
+}
+.note a {
+  color: var(--color-ember);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.note strong {
+  color: var(--color-bone);
+}
+.note code {
+  font-family: var(--font-mono);
+  color: var(--color-scorch);
+  background: color-mix(in srgb, var(--color-blood) 25%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+.note pre {
+  background: var(--color-smoke);
+  border: 1px solid color-mix(in srgb, var(--color-blood) 60%, transparent);
+  border-radius: 8px;
+  padding: 1em 1.2em;
+  overflow-x: auto;
+  margin: 0 0 1.4em;
+}
+.note pre code {
+  color: var(--color-bone);
+  background: none;
+  padding: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* reduced motion is global and lives here, before any animation.      */
+/* every later effect must also provide a static fallback, but this    */
+/* is the floor: if the user asks for less motion, they get none.      */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
